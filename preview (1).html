@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veloura Hair House | Melbourne Colour, Cutting & Styling Salon</title>
+  <meta name="description" content="Veloura Hair House is a Melbourne hair salon for lived-in colour, precision cutting, gloss treatments, curl care, event styling and personalised hair appointments." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ink:#140d10;
+      --ink-soft:#2b1a21;
+      --wine:#4c1429;
+      --wine-2:#7b2545;
+      --rose:#c46d7f;
+      --blush:#f7d9df;
+      --cream:#fff6ed;
+      --cream-2:#f5e9dc;
+      --gold:#d8ad6f;
+      --copper:#b86c47;
+      --mist:#fffaf5;
+      --muted:#806a6e;
+      --line:rgba(255,255,255,.18);
+      --shadow:0 28px 90px rgba(20,13,16,.28);
+      --shadow-soft:0 18px 60px rgba(87,34,50,.18);
+      --radius:32px;
+      --max:1240px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      color:var(--ink);
+      font-family:'Manrope',Arial,sans-serif;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(196,109,127,.18), transparent 34%),
+        radial-gradient(circle at 90% 12%, rgba(216,173,111,.18), transparent 32%),
+        linear-gradient(135deg,#fffaf5 0%,#f2dfe3 45%,#fff1df 100%);
+      overflow-x:hidden;
+    }
+    body.no-scroll{overflow:hidden}
+    img{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    button,input,select,textarea{font:inherit}
+    .site-shell{position:relative;overflow:hidden}
+    .grain{
+      pointer-events:none;position:fixed;inset:0;z-index:1;opacity:.14;mix-blend-mode:multiply;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+    }
+
+    .intro-loader{
+      position:fixed;inset:0;z-index:999;background:#120b0e;color:#fff;display:grid;place-items:center;overflow:hidden;
+      transition:opacity .7s ease,visibility .7s ease;
+    }
+    .intro-loader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+    .curtain{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;z-index:1}
+    .curtain span{background:linear-gradient(135deg,#150b0f,#3b1020 52%,#120b0e);transform-origin:left center;animation:curtainMove 1.6s cubic-bezier(.76,0,.24,1) forwards .55s}
+    .curtain span:last-child{transform-origin:right center;animation-name:curtainMoveRight}
+    @keyframes curtainMove{to{transform:translateX(-105%) skewX(-6deg)}}
+    @keyframes curtainMoveRight{to{transform:translateX(105%) skewX(6deg)}}
+    .loader-mark{position:relative;z-index:2;text-align:center;letter-spacing:.18em;text-transform:uppercase;animation:fadeUp .9s ease both}
+    .loader-mark strong{display:block;font-family:'Playfair Display',serif;font-size:clamp(42px,8vw,96px);letter-spacing:-.06em;text-transform:none;line-height:.85;color:#fff6ed}
+    .loader-mark small{display:inline-flex;margin-top:22px;gap:10px;align-items:center;color:#d8ad6f;font-size:12px;font-weight:800}
+    .loader-mark small:before,.loader-mark small:after{content:"";width:48px;height:1px;background:#d8ad6f;display:block}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+    .lux-nav{
+      position:fixed;top:20px;left:50%;transform:translateX(-50%);width:min(1180px,calc(100% - 34px));z-index:50;
+      display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 14px 12px 20px;border:1px solid rgba(255,255,255,.34);
+      border-radius:999px;background:rgba(23,11,16,.58);backdrop-filter:blur(22px);box-shadow:0 20px 70px rgba(20,13,16,.22);color:#fffaf5;
+    }
+    .brand{display:flex;align-items:center;gap:13px;min-width:max-content}
+    .brand-icon{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 25% 20%,#ffe7b6,#9a3e58 58%,#211015);box-shadow:0 0 0 6px rgba(255,255,255,.08)}
+    .brand-icon svg{width:23px;height:23px;fill:none;stroke:#fff8eb;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .brand-name{font-family:'Playfair Display',serif;font-size:22px;font-weight:800;letter-spacing:-.05em;line-height:1}
+    .brand-tag{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.28em;color:#e5c99a;margin-top:5px;font-family:'Manrope',sans-serif;font-weight:800}
+    .nav-links{display:flex;align-items:center;gap:5px;padding:0 8px}
+    .nav-links a{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.13em;color:rgba(255,250,245,.78);padding:12px 12px;border-radius:999px;transition:.25s ease}
+    .nav-links a:hover{color:#fff;background:rgba(255,255,255,.10)}
+    .nav-action,.ghost-action,.mobile-trigger{
+      border:0;cursor:pointer;border-radius:999px;padding:13px 18px;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.12em;transition:.28s ease;white-space:nowrap;
+    }
+    .nav-action{color:#160d10;background:linear-gradient(135deg,#fff1c7,#d4a156 52%,#fff2c9);box-shadow:0 14px 36px rgba(216,173,111,.28)}
+    .nav-action:hover{transform:translateY(-2px);box-shadow:0 18px 48px rgba(216,173,111,.38)}
+    .ghost-action{color:#fff;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18)}
+    .mobile-trigger{display:none;background:rgba(255,255,255,.12);color:#fff;padding:12px 14px}
+
+    .hero{
+      min-height:100vh;position:relative;color:#fff;display:grid;align-items:end;padding:118px 22px 36px;
+      background:
+        linear-gradient(90deg,rgba(14,8,10,.94) 0%,rgba(35,14,22,.86) 38%,rgba(35,14,22,.28) 73%,rgba(14,8,10,.55) 100%),
+        url('https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=2200&q=86') center/cover no-repeat;
+    }
+    .hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 74% 28%,rgba(216,173,111,.28),transparent 28%),linear-gradient(0deg,rgba(18,10,13,.82),transparent 38%);pointer-events:none}
+    .hero:after{content:"HAIR HOUSE";position:absolute;right:-36px;top:22%;font-family:'Playfair Display',serif;font-size:clamp(72px,13vw,210px);font-weight:800;line-height:.8;letter-spacing:-.09em;color:rgba(255,255,255,.055);writing-mode:vertical-rl;transform:rotate(180deg);pointer-events:none}
+    .hero-inner{position:relative;z-index:2;width:min(var(--max),100%);margin:0 auto;display:grid;grid-template-columns:1.08fr .92fr;gap:36px;align-items:end}
+    .hero-copy{padding:30px 0 44px}
+    .micro-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+    .micro-pill{display:inline-flex;align-items:center;gap:9px;padding:9px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(14px);font-size:11px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:#f8e8d4}
+    .pulse-dot{width:8px;height:8px;border-radius:50%;background:#e6b45d;box-shadow:0 0 0 0 rgba(230,180,93,.7);animation:pulse 1.8s infinite}
+    @keyframes pulse{70%{box-shadow:0 0 0 12px rgba(230,180,93,0)}100%{box-shadow:0 0 0 0 rgba(230,180,93,0)}}
+    .hero h1{margin:0;font-family:'Playfair Display',serif;font-size:clamp(58px,8.3vw,132px);line-height:.82;letter-spacing:-.085em;font-weight:800;color:#fff8ed;text-shadow:0 18px 60px rgba(0,0,0,.28)}
+    .hero h1 span{display:block;color:transparent;-webkit-text-stroke:1px rgba(255,241,206,.72);text-shadow:none}
+    .hero-lede{max-width:660px;margin:28px 0 0;font-size:clamp(17px,1.4vw,22px);line-height:1.75;color:#f8e6da;font-weight:500}
+    .hero-cta{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}
+    .big-btn{border:0;border-radius:999px;padding:17px 23px;font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.14em;cursor:pointer;transition:.28s ease;display:inline-flex;align-items:center;gap:11px}
+    .big-btn.primary{background:linear-gradient(135deg,#fff2c9,#d9a659 52%,#fff1c7);color:#160d10;box-shadow:0 20px 48px rgba(216,173,111,.32)}
+    .big-btn.dark{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(16px)}
+    .big-btn:hover{transform:translateY(-3px)}
+    .hero-panel{display:grid;gap:16px;align-content:end}
+    .chair-card{position:relative;overflow:hidden;border-radius:34px;padding:22px;background:rgba(255,250,245,.13);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(22px);box-shadow:var(--shadow)}
+    .chair-card:before{content:"";position:absolute;right:-70px;top:-80px;width:220px;height:220px;border-radius:50%;background:rgba(216,173,111,.20)}
+    .chair-top{display:flex;justify-content:space-between;align-items:center;gap:16px;position:relative;z-index:1}
+    .chair-top h3{font-family:'Playfair Display',serif;font-size:33px;line-height:1;margin:0;color:#fff5e8;letter-spacing:-.05em}
+    .chair-count{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#fff1c8,#bb7045);color:#160d10;font-size:31px;font-weight:900;box-shadow:0 14px 38px rgba(216,173,111,.28)}
+    .chair-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px;position:relative;z-index:1}
+    .chair-slot{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.1);border-radius:18px;padding:14px 12px;color:#fff;text-align:center;cursor:pointer;transition:.22s ease}
+    .chair-slot:hover,.chair-slot.active{background:#fff4df;color:#210f14;transform:translateY(-2px)}
+    .chair-slot b{display:block;font-size:18px;margin-bottom:4px}
+    .chair-slot small{font-size:10px;text-transform:uppercase;letter-spacing:.13em;font-weight:900;color:inherit;opacity:.78}
+    .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .stat-box{border-radius:24px;padding:18px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(18px)}
+    .stat-box b{display:block;font-size:28px;color:#ffe5a9;line-height:1}
+    .stat-box span{display:block;margin-top:8px;font-size:11px;text-transform:uppercase;letter-spacing:.13em;font-weight:900;color:#f9e7d8;line-height:1.4}
+    .scroll-note{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:12px;color:rgba(255,255,255,.72);font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.18em}
+    .scroll-note:before{content:"";width:52px;height:1px;background:rgba(255,255,255,.42)}
+    .scroll-note:after{content:"";width:52px;height:1px;background:rgba(255,255,255,.42)}
+
+    section{position:relative;z-index:2}
+    .section-wrap{width:min(var(--max),calc(100% - 36px));margin:0 auto;padding:110px 0}
+    .section-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,470px);gap:36px;align-items:end;margin-bottom:42px}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;text-transform:uppercase;letter-spacing:.2em;font-size:11px;font-weight:900;color:var(--wine-2);margin-bottom:15px}
+    .eyebrow:before{content:"";width:42px;height:2px;background:linear-gradient(90deg,var(--wine),var(--gold));border-radius:99px}
+    h2.section-title{font-family:'Playfair Display',serif;font-size:clamp(40px,5vw,82px);line-height:.92;letter-spacing:-.065em;margin:0;color:var(--ink)}
+    .section-head p{font-size:17px;line-height:1.78;color:#6c555a;margin:0}
+
+    .goal-stage{background:#140d10;color:#fff;overflow:hidden}
+    .goal-stage:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 7% 18%,rgba(196,109,127,.22),transparent 30%),radial-gradient(circle at 90% 24%,rgba(216,173,111,.20),transparent 26%);pointer-events:none}
+    .goal-stage .section-title{color:#fff6ed}
+    .goal-stage .section-head p{color:#d8bec5}
+    .goal-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:stretch}
+    .goal-types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .goal-card{position:relative;min-height:255px;border-radius:34px;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:#251017;box-shadow:0 24px 70px rgba(0,0,0,.24);cursor:pointer;transition:.35s ease}
+    .goal-card:hover{transform:translateY(-6px) scale(1.01);border-color:rgba(216,173,111,.45)}
+    .goal-card img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:.72;transition:transform .65s ease,opacity .35s ease}
+    .goal-card:hover img{transform:scale(1.09);opacity:.9}
+    .goal-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(17,8,12,.94),rgba(17,8,12,.14) 54%,rgba(17,8,12,.42));pointer-events:none}
+    .goal-content{position:absolute;inset:auto 0 0;z-index:1;padding:22px}
+    .goal-content small{display:inline-flex;margin-bottom:12px;padding:7px 10px;border-radius:999px;background:rgba(255,255,255,.14);font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#f8dab0;border:1px solid rgba(255,255,255,.14)}
+    .goal-content h3{font-family:'Playfair Display',serif;font-size:32px;line-height:.95;letter-spacing:-.045em;margin:0 0 9px;color:#fff4e8}
+    .goal-content p{margin:0;color:#dec7ca;line-height:1.55;font-size:14px}
+    .diagnosis-panel{border-radius:38px;padding:28px;background:linear-gradient(145deg,#fff4df,#f3d9dc 48%,#221015 49%,#351627);min-height:100%;box-shadow:0 30px 90px rgba(0,0,0,.25);color:#fff;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative}
+    .diagnosis-panel:before{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.16)}
+    .diagnosis-top{color:#2a1218;position:relative;z-index:1}
+    .diagnosis-top b{display:block;font-family:'Playfair Display',serif;font-size:44px;letter-spacing:-.06em;line-height:.92;margin-bottom:12px}
+    .diagnosis-top p{margin:0;line-height:1.65;color:#613f45;font-weight:600}
+    .diagnosis-bottom{position:relative;z-index:1;margin-top:90px}
+    .diagnosis-bottom h3{font-family:'Playfair Display',serif;font-size:42px;line-height:.95;letter-spacing:-.055em;margin:0 0 16px;color:#fff2df}
+    .check-list{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+    .check-list li{display:flex;gap:12px;align-items:flex-start;color:#e9d3d1;line-height:1.55}
+    .check-list li:before{content:"";width:20px;height:20px;min-width:20px;border-radius:50%;background:linear-gradient(135deg,#fff0c6,#d3a052);box-shadow:0 8px 20px rgba(216,173,111,.22);margin-top:1px}
+
+    .service-lab{background:linear-gradient(180deg,#fffaf5,#f5e3e8)}
+    .lab-shell{display:grid;grid-template-columns:330px 1fr;gap:24px;align-items:start}
+    .lab-menu{position:sticky;top:112px;display:grid;gap:10px;padding:16px;border-radius:30px;background:#fff;box-shadow:var(--shadow-soft);border:1px solid rgba(76,20,41,.08)}
+    .lab-tab{border:0;text-align:left;cursor:pointer;padding:17px;border-radius:22px;background:transparent;transition:.25s ease;color:#5e4650}
+    .lab-tab.active{background:linear-gradient(135deg,#4c1429,#8b3150);color:#fff;box-shadow:0 18px 40px rgba(76,20,41,.24)}
+    .lab-tab b{display:block;font-family:'Playfair Display',serif;font-size:24px;letter-spacing:-.04em;line-height:1}
+    .lab-tab span{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-top:8px;opacity:.72}
+    .lab-content{min-height:590px;border-radius:42px;overflow:hidden;background:#220f17;box-shadow:var(--shadow-soft);position:relative;color:#fff;display:grid;grid-template-columns:.9fr 1.1fr}
+    .lab-photo{position:relative;overflow:hidden;min-height:590px}
+    .lab-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s ease,transform .7s ease}
+    .lab-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(34,15,23,.08),rgba(34,15,23,.76))}
+    .lab-details{padding:42px;align-self:center;position:relative;z-index:1}
+    .lab-details small{display:inline-flex;margin-bottom:16px;padding:9px 12px;border-radius:999px;background:rgba(255,255,255,.12);color:#ffdca0;text-transform:uppercase;font-size:11px;letter-spacing:.16em;font-weight:900}
+    .lab-details h3{font-family:'Playfair Display',serif;font-size:clamp(40px,4.3vw,70px);line-height:.9;letter-spacing:-.065em;margin:0;color:#fff2df}
+    .lab-details p{font-size:17px;line-height:1.75;color:#dfcbd0;margin:20px 0 24px}
+    .lab-points{display:grid;gap:12px;margin-bottom:24px}
+    .lab-point{display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid rgba(255,255,255,.13);padding-bottom:12px;color:#fff;font-weight:800}
+    .lab-point span{color:#dec6c9;font-weight:600}
+    .lab-price-row{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:18px;border-radius:22px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12)}
+    .lab-price-row b{font-size:34px;color:#ffe2a5;font-family:'Playfair Display',serif;letter-spacing:-.05em}
+
+    .texture-guide{background:#fff8ed;overflow:hidden}
+    .texture-guide:before{content:"";position:absolute;left:-12vw;top:12%;width:34vw;height:34vw;border-radius:50%;background:rgba(196,109,127,.12);filter:blur(4px)}
+    .type-wheel{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+    .type-card{position:relative;min-height:380px;border-radius:36px;overflow:hidden;background:#fff;border:1px solid rgba(76,20,41,.09);box-shadow:var(--shadow-soft);transition:.35s ease}
+    .type-card:hover{transform:translateY(-8px)}
+    .type-card img{height:220px;width:100%;object-fit:cover}
+    .type-card .type-body{padding:24px}
+    .type-label{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:14px}
+    .type-label h3{font-family:'Playfair Display',serif;font-size:31px;letter-spacing:-.05em;margin:0;color:#241016}
+    .type-label span{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#4c1429;color:#fff;font-weight:900}
+    .type-body p{line-height:1.7;color:#715a61;margin:0 0 16px}
+    .mini-tags{display:flex;gap:8px;flex-wrap:wrap}
+    .mini-tags span{font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.12em;border-radius:999px;padding:7px 9px;background:#fae7ea;color:#6f2940}
+
+    .salon-map{background:#201016;color:#fff;overflow:hidden}
+    .salon-map:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(216,173,111,.12),transparent 42%),radial-gradient(circle at 80% 10%,rgba(196,109,127,.18),transparent 28%);pointer-events:none}
+    .salon-map .section-title{color:#fff4e8}
+    .salon-map .section-head p{color:#d5c0c3}
+    .map-board{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:stretch}
+    .floor-card{min-height:620px;border-radius:42px;overflow:hidden;position:relative;background:url('https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1500&q=86') center/cover no-repeat;box-shadow:0 34px 95px rgba(0,0,0,.34)}
+    .floor-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(17,8,12,.78),transparent 52%),linear-gradient(90deg,rgba(17,8,12,.50),transparent)}
+    .pin{position:absolute;z-index:2;display:flex;align-items:center;gap:10px;padding:10px 13px;border-radius:999px;background:rgba(255,250,245,.16);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(16px);font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.11em;animation:pinFloat 4s ease-in-out infinite}
+    .pin:before{content:"";width:12px;height:12px;border-radius:50%;background:#d8ad6f;box-shadow:0 0 0 8px rgba(216,173,111,.2)}
+    .pin.one{left:8%;top:18%}.pin.two{right:8%;top:38%;animation-delay:.7s}.pin.three{left:18%;bottom:20%;animation-delay:1.2s}.pin.four{right:12%;bottom:12%;animation-delay:.3s}
+    @keyframes pinFloat{50%{transform:translateY(-10px)}}
+    .map-steps{display:grid;gap:14px}
+    .map-step{border-radius:28px;padding:24px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);box-shadow:0 18px 50px rgba(0,0,0,.18);display:grid;grid-template-columns:74px 1fr;gap:18px;align-items:start;transition:.28s ease}
+    .map-step:hover{transform:translateX(7px);background:rgba(255,255,255,.12)}
+    .map-step-num{width:70px;height:70px;border-radius:24px;display:grid;place-items:center;background:linear-gradient(135deg,#fff1c7,#b66b42);color:#1a0d11;font-family:'Playfair Display',serif;font-size:33px;font-weight:800;letter-spacing:-.06em}
+    .map-step h3{font-family:'Playfair Display',serif;font-size:31px;line-height:1;margin:0 0 9px;color:#fff2df;letter-spacing:-.045em}
+    .map-step p{margin:0;color:#d7c2c6;line-height:1.7}
+
+    .lookbook{background:linear-gradient(180deg,#fffaf5,#f0dde2)}
+    .masonry{columns:3 280px;column-gap:18px}
+    .look-card{break-inside:avoid;position:relative;margin:0 0 18px;border-radius:34px;overflow:hidden;background:#1b0d12;box-shadow:var(--shadow-soft);min-height:260px;border:1px solid rgba(76,20,41,.08)}
+    .look-card.tall{min-height:520px}.look-card.medium{min-height:390px}.look-card.short{min-height:305px}
+    .look-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .75s ease;opacity:.88}
+    .look-card:hover img{transform:scale(1.08)}
+    .look-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,13,16,.84),rgba(20,13,16,.04) 56%)}
+    .look-info{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:22px;color:#fff}
+    .look-info small{display:block;text-transform:uppercase;letter-spacing:.15em;font-size:10px;font-weight:900;color:#ffdca0;margin-bottom:8px}
+    .look-info h3{font-family:'Playfair Display',serif;font-size:31px;line-height:.95;letter-spacing:-.045em;margin:0 0 9px}
+    .look-info p{margin:0;color:#ead8d6;line-height:1.55;font-size:14px}
+
+    .stylist-studio{background:#fff6ed;overflow:hidden}
+    .stylist-system{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;align-items:stretch}
+    .stylist-list{display:grid;gap:12px;align-content:start}
+    .stylist-btn{border:0;cursor:pointer;border-radius:28px;background:#fff;box-shadow:0 15px 45px rgba(76,20,41,.10);display:grid;grid-template-columns:82px 1fr auto;align-items:center;gap:16px;padding:12px;text-align:left;transition:.25s ease;border:1px solid rgba(76,20,41,.08)}
+    .stylist-btn.active{background:linear-gradient(135deg,#4c1429,#8a304f);color:#fff;transform:translateX(8px);box-shadow:0 22px 60px rgba(76,20,41,.23)}
+    .stylist-btn img{width:82px;height:82px;border-radius:22px;object-fit:cover}
+    .stylist-btn b{display:block;font-family:'Playfair Display',serif;font-size:27px;letter-spacing:-.05em;line-height:1}
+    .stylist-btn span{display:block;margin-top:7px;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.11em;opacity:.72}
+    .stylist-btn em{font-style:normal;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(76,20,41,.10);font-weight:900}
+    .stylist-btn.active em{background:rgba(255,255,255,.16)}
+    .stylist-feature{position:relative;min-height:620px;border-radius:44px;overflow:hidden;background:#1f0f15;color:#fff;box-shadow:var(--shadow);display:grid;align-items:end}
+    .stylist-feature img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.78;transition:opacity .3s ease,transform .7s ease}
+    .stylist-feature:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,13,16,.94),rgba(20,13,16,.16) 55%),linear-gradient(90deg,rgba(20,13,16,.52),transparent)}
+    .stylist-copy{position:relative;z-index:1;padding:38px;max-width:640px}
+    .stylist-copy small{display:inline-flex;margin-bottom:13px;padding:8px 11px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14);font-weight:900;text-transform:uppercase;letter-spacing:.15em;font-size:10px;color:#ffdca0}
+    .stylist-copy h3{font-family:'Playfair Display',serif;font-size:clamp(46px,5vw,84px);line-height:.88;letter-spacing:-.07em;margin:0 0 17px;color:#fff3e3}
+    .stylist-copy p{font-size:17px;line-height:1.75;color:#ead6d5;margin:0 0 22px}
+    .special-row{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:24px}
+    .special-row span{padding:8px 10px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12);font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.13em;color:#fff0d5}
+
+    .calculator-section{background:#1c0e14;color:#fff;overflow:hidden}
+    .calculator-section .section-title{color:#fff4e8}
+    .calculator-section .section-head p{color:#dcc8ca}
+    .builder{display:grid;grid-template-columns:1fr 380px;gap:24px;align-items:start}
+    .builder-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .build-option{position:relative;border-radius:28px;padding:22px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);cursor:pointer;transition:.25s ease;min-height:145px;display:flex;flex-direction:column;justify-content:space-between}
+    .build-option:hover{transform:translateY(-5px);background:rgba(255,255,255,.11)}
+    .build-option input{position:absolute;opacity:0;pointer-events:none}
+    .fake-check{width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.32);display:grid;place-items:center;color:#170b0f;background:transparent;transition:.25s ease}
+    .build-option input:checked + .fake-check{background:linear-gradient(135deg,#fff0c5,#d4a156);border-color:transparent}
+    .build-option input:checked + .fake-check:before{content:"✓";font-weight:900}
+    .build-option b{display:block;font-family:'Playfair Display',serif;font-size:29px;line-height:1;letter-spacing:-.045em;color:#fff3e3;margin:18px 0 7px}
+    .build-option span{display:block;color:#d8c2c6;line-height:1.5;font-size:14px}
+    .build-option em{font-style:normal;color:#ffdca0;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.14em;margin-top:12px;display:block}
+    .summary-card{position:sticky;top:112px;border-radius:38px;padding:28px;background:linear-gradient(145deg,#fff4df,#f5d5d9 48%,#6a203b 49%,#321421);color:#251016;box-shadow:0 34px 90px rgba(0,0,0,.26);overflow:hidden}
+    .summary-card h3{font-family:'Playfair Display',serif;font-size:44px;line-height:.92;letter-spacing:-.06em;margin:0 0 13px}
+    .summary-card p{line-height:1.6;color:#65464c;margin:0 0 24px;font-weight:600}
+    .summary-total{background:#211017;color:#fff;border-radius:28px;padding:22px;margin-top:42px}
+    .summary-line{display:flex;justify-content:space-between;gap:18px;border-bottom:1px solid rgba(255,255,255,.12);padding:12px 0;color:#e5ced1}
+    .summary-line:first-child{padding-top:0}
+    .summary-line strong{color:#fff}
+    .total-big{display:flex;justify-content:space-between;align-items:end;gap:18px;padding-top:18px}
+    .total-big span{font-size:11px;text-transform:uppercase;letter-spacing:.15em;font-weight:900;color:#ffdca0}
+    .total-big b{font-family:'Playfair Display',serif;font-size:46px;letter-spacing:-.06em;color:#fff1c7;line-height:1}
+
+    .before-after{background:#fffaf5}
+    .comparison-shell{display:grid;grid-template-columns:.92fr 1.08fr;gap:24px;align-items:center}
+    .comparison-copy{border-radius:38px;padding:38px;background:#fff;box-shadow:var(--shadow-soft);border:1px solid rgba(76,20,41,.08)}
+    .comparison-copy h3{font-family:'Playfair Display',serif;font-size:clamp(40px,4vw,66px);line-height:.9;letter-spacing:-.06em;margin:0 0 20px;color:#201016}
+    .comparison-copy p{font-size:17px;line-height:1.75;color:#715a61;margin:0 0 22px}
+    .comparison-list{display:grid;gap:12px}
+    .comparison-list div{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:20px;background:#fff5f7;color:#6b4b53;line-height:1.55;font-weight:600}
+    .comparison-list div:before{content:"";width:18px;height:18px;min-width:18px;border-radius:50%;background:#4c1429;margin-top:3px}
+    .slider-card{position:relative;border-radius:42px;overflow:hidden;min-height:620px;background:#200f15;box-shadow:var(--shadow)}
+    .before-img,.after-img{position:absolute;inset:0;background-size:cover;background-position:center}
+    .before-img{background-image:url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1300&q=86')}
+    .after-img{background-image:url('https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=1300&q=86');clip-path:inset(0 0 0 48%)}
+    .slider-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,13,16,.55),transparent 48%);pointer-events:none}
+    .divider-line{position:absolute;top:0;bottom:0;left:48%;width:3px;background:#fff;z-index:3;box-shadow:0 0 0 999px transparent;pointer-events:none}
+    .handle{position:absolute;left:48%;top:50%;transform:translate(-50%,-50%);z-index:4;width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,#fff4cf,#d3a052);display:grid;place-items:center;color:#1c0d12;font-weight:900;box-shadow:0 14px 42px rgba(0,0,0,.3);pointer-events:none}
+    .range{position:absolute;inset:0;z-index:5;opacity:0;cursor:ew-resize;width:100%}
+    .ba-label{position:absolute;z-index:6;bottom:24px;left:24px;right:24px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+    .ba-label span{padding:9px 12px;border-radius:999px;background:rgba(255,255,255,.18);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.20);font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.14em;color:#fff}
+
+    .appointment-strip{background:#160b10;color:#fff;padding:0 18px 108px}
+    .strip-inner{width:min(var(--max),100%);margin:0 auto;border-radius:44px;overflow:hidden;display:grid;grid-template-columns:1fr .8fr;background:linear-gradient(135deg,#4c1429,#211017);box-shadow:var(--shadow);min-height:470px;position:relative}
+    .strip-inner:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,rgba(216,173,111,.24),transparent 26%),radial-gradient(circle at 88% 68%,rgba(196,109,127,.18),transparent 28%);pointer-events:none}
+    .strip-copy{padding:58px;position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center}
+    .strip-copy h2{font-family:'Playfair Display',serif;font-size:clamp(48px,6vw,94px);line-height:.86;letter-spacing:-.075em;margin:0 0 22px;color:#fff4e8}
+    .strip-copy p{font-size:18px;line-height:1.75;color:#e0c7ca;margin:0 0 32px;max-width:650px}
+    .strip-image{position:relative;z-index:1;min-height:470px;background:url('https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=1300&q=86') center/cover no-repeat;clip-path:polygon(12% 0,100% 0,100% 100%,0 100%)}
+    .strip-image:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(33,16,23,.46),transparent)}
+
+    .footer{background:#10090c;color:#fff;padding:58px 18px 28px}
+    .footer-inner{width:min(var(--max),100%);margin:0 auto;display:grid;grid-template-columns:1fr .9fr;gap:36px;align-items:start}
+    .footer-brand h2{font-family:'Playfair Display',serif;font-size:60px;line-height:.85;letter-spacing:-.07em;margin:0 0 16px;color:#fff4e8}
+    .footer-brand p{max-width:560px;color:#cbb4b8;line-height:1.75;margin:0}
+    .footer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .footer-card{border-radius:24px;padding:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10)}
+    .footer-card b{display:block;color:#ffdca0;margin-bottom:9px;font-size:12px;text-transform:uppercase;letter-spacing:.15em}
+    .footer-card span,.footer-card a{display:block;color:#e3ced1;line-height:1.7;font-size:14px}
+    .copyright{width:min(var(--max),100%);margin:34px auto 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:#a99197;font-size:13px}
+
+    .booking-float{position:fixed;right:22px;bottom:22px;z-index:60;border:0;border-radius:999px;padding:16px 20px;background:linear-gradient(135deg,#fff2c9,#d4a156);box-shadow:0 20px 50px rgba(78,31,45,.28);font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.13em;color:#170c10;cursor:pointer;transition:.25s ease;display:flex;align-items:center;gap:10px}
+    .booking-float:hover{transform:translateY(-4px)}
+    .booking-float span{width:9px;height:9px;border-radius:50%;background:#4c1429;box-shadow:0 0 0 6px rgba(76,20,41,.12)}
+
+    .drawer-backdrop{position:fixed;inset:0;background:rgba(9,5,7,.62);z-index:80;opacity:0;visibility:hidden;transition:.3s ease;backdrop-filter:blur(8px)}
+    .drawer-backdrop.open{opacity:1;visibility:visible}
+    .booking-drawer{position:fixed;top:0;right:0;width:min(520px,100%);height:100vh;z-index:90;background:#fffaf5;color:#201016;box-shadow:-30px 0 90px rgba(0,0,0,.28);transform:translateX(105%);transition:transform .45s cubic-bezier(.16,1,.3,1);display:flex;flex-direction:column;overflow:auto}
+    .booking-drawer.open{transform:none}
+    .drawer-head{padding:26px 26px 18px;background:linear-gradient(135deg,#4c1429,#231017);color:#fff;position:sticky;top:0;z-index:2}
+    .drawer-head-row{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
+    .drawer-head h2{font-family:'Playfair Display',serif;font-size:46px;line-height:.9;letter-spacing:-.06em;margin:0;color:#fff4e8}
+    .drawer-head p{margin:13px 0 0;color:#e4cdd0;line-height:1.55}
+    .close-drawer{width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.13);color:#fff;font-size:28px;cursor:pointer}
+    .booking-form{padding:24px 26px 34px;display:grid;gap:14px}
+    .field{display:grid;gap:8px}
+    .field label{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.15em;color:#6a3949}
+    .field input,.field select,.field textarea{border:1px solid rgba(76,20,41,.13);background:#fff;border-radius:18px;padding:15px 16px;outline:none;color:#201016;transition:.2s ease}
+    .field textarea{min-height:104px;resize:vertical}
+    .field input:focus,.field select:focus,.field textarea:focus{border-color:#8b3150;box-shadow:0 0 0 4px rgba(139,49,80,.10)}
+    .submit-booking{border:0;border-radius:999px;margin-top:10px;padding:17px 22px;background:linear-gradient(135deg,#4c1429,#8b3150);color:#fff;font-weight:900;text-transform:uppercase;letter-spacing:.13em;cursor:pointer;box-shadow:0 18px 40px rgba(76,20,41,.22)}
+    .form-note{border-radius:20px;background:#fff1d7;padding:15px;color:#684445;line-height:1.55;font-size:13px;font-weight:700}
+
+    .reveal{opacity:0;transform:translateY(26px);transition:opacity .72s ease,transform .72s ease}
+    .reveal.show{opacity:1;transform:none}
+
+    @media(max-width:1080px){
+      .nav-links{display:none}
+      .mobile-trigger{display:inline-flex}
+      .hero-inner,.goal-grid,.lab-shell,.map-board,.stylist-system,.builder,.comparison-shell,.strip-inner,.footer-inner{grid-template-columns:1fr}
+      .hero{min-height:auto;padding-top:120px}
+      .hero-copy{padding-bottom:8px}
+      .lab-menu,.summary-card{position:relative;top:auto}
+      .lab-content{grid-template-columns:1fr;min-height:auto}
+      .lab-photo{min-height:420px}
+      .floor-card,.stylist-feature,.slider-card{min-height:520px}
+      .strip-image{clip-path:none;min-height:340px;order:-1}
+    }
+    @media(max-width:760px){
+      .lux-nav{top:12px;width:calc(100% - 22px);padding:10px 10px 10px 13px;border-radius:24px}
+      .brand-icon{width:38px;height:38px}.brand-name{font-size:19px}.brand-tag{display:none}.ghost-action{display:none}.nav-action{padding:12px 13px;font-size:10px}
+      .hero{padding:104px 16px 30px}.hero h1{font-size:clamp(52px,18vw,82px)}.hero-lede{font-size:16px}
+      .hero-panel,.hero-stats{grid-template-columns:1fr}.chair-list{grid-template-columns:1fr}
+      .section-wrap{width:calc(100% - 26px);padding:76px 0}.section-head{grid-template-columns:1fr;gap:16px;margin-bottom:30px}
+      h2.section-title{font-size:clamp(38px,12vw,56px)}
+      .goal-types,.type-wheel,.builder-grid,.footer-grid{grid-template-columns:1fr}
+      .lab-details,.strip-copy,.stylist-copy{padding:28px}
+      .type-card,.goal-card{min-height:310px}.type-card img{height:190px}
+      .map-step{grid-template-columns:1fr}.map-step-num{width:60px;height:60px}
+      .floor-card,.stylist-feature,.slider-card{min-height:480px;border-radius:30px}
+      .masonry{columns:1}.look-card.tall,.look-card.medium,.look-card.short{min-height:380px}
+      .comparison-copy,.summary-card,.diagnosis-panel{padding:24px;border-radius:28px}
+      .footer-brand h2{font-size:44px}
+      .booking-float{left:14px;right:14px;justify-content:center;bottom:14px}
+      .copyright{padding-bottom:58px}
+    }
+
+    .lux-nav:after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(90deg,rgba(255,241,199,.55),rgba(196,109,127,.15),rgba(255,241,199,.45));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.85}
+    .hero-copy:before{content:"Signature colour / precision shape / polished finish";display:inline-flex;margin-bottom:16px;font-size:10px;font-weight:900;letter-spacing:.24em;text-transform:uppercase;color:#ffdca0;border-left:3px solid #d8ad6f;padding-left:13px;opacity:.95}
+    .mirror-marquee{position:absolute;left:0;right:0;bottom:0;z-index:3;overflow:hidden;border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.10);background:rgba(20,13,16,.44);backdrop-filter:blur(14px);white-space:nowrap;color:#ffe4b3;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.24em}
+    .mirror-marquee span{display:inline-block;padding:13px 0;animation:marqueeMove 28s linear infinite}
+    @keyframes marqueeMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    .ritual-section{background:linear-gradient(135deg,#fff7ed 0%,#f2dce2 45%,#fffaf5 100%);overflow:hidden}
+    .ritual-section:before{content:"";position:absolute;right:-12vw;top:8%;width:36vw;height:36vw;border-radius:50%;background:radial-gradient(circle,rgba(216,173,111,.2),transparent 68%);filter:blur(2px)}
+    .ritual-row{display:grid;grid-template-columns:.85fr 1.15fr;gap:24px;align-items:stretch}
+    .ritual-card-main{border-radius:42px;min-height:560px;background:linear-gradient(0deg,rgba(20,13,16,.72),rgba(20,13,16,.15)),url('https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=1300&q=86') center/cover no-repeat;box-shadow:var(--shadow);position:relative;overflow:hidden;color:#fff;padding:34px;display:flex;flex-direction:column;justify-content:flex-end}
+    .ritual-card-main h3{font-family:'Playfair Display',serif;font-size:clamp(42px,5vw,78px);line-height:.88;letter-spacing:-.07em;margin:0 0 18px;color:#fff2df}
+    .ritual-card-main p{font-size:17px;line-height:1.75;color:#ead6d5;margin:0;max-width:520px}
+    .ritual-stack{display:grid;gap:14px}
+    .ritual-mini{position:relative;overflow:hidden;border-radius:30px;padding:24px;background:#fff;border:1px solid rgba(76,20,41,.08);box-shadow:0 18px 55px rgba(76,20,41,.11);display:grid;grid-template-columns:72px 1fr;gap:18px;align-items:start;transition:.3s ease}
+    .ritual-mini:hover{transform:translateY(-5px);box-shadow:0 26px 70px rgba(76,20,41,.16)}
+    .ritual-mini em{width:70px;height:70px;border-radius:24px;background:linear-gradient(135deg,#4c1429,#c46d7f);color:#fff;display:grid;place-items:center;font-family:'Playfair Display',serif;font-size:31px;font-weight:800;font-style:normal;letter-spacing:-.05em}
+    .ritual-mini h3{font-family:'Playfair Display',serif;font-size:31px;line-height:1;letter-spacing:-.05em;margin:0 0 9px;color:#211016}
+    .ritual-mini p{line-height:1.68;color:#6f5960;margin:0}
+    .shine-divider{height:1px;background:linear-gradient(90deg,transparent,rgba(216,173,111,.85),rgba(196,109,127,.4),transparent);margin:0 auto;width:min(1120px,calc(100% - 36px))}
+    @media(max-width:980px){.ritual-row{grid-template-columns:1fr}.ritual-card-main{min-height:460px}}
+    @media(max-width:620px){.ritual-mini{grid-template-columns:1fr}.mirror-marquee{font-size:9px}.hero-copy:before{font-size:9px;letter-spacing:.16em}}
+
+
+    .hero{background-position:center 34%;}
+    .hero .micro-pill{box-shadow:0 10px 26px rgba(0,0,0,.12)}
+    .hero-cta .big-btn.primary:after,.nav-action:after{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.5;display:inline-block;box-shadow:13px 0 0 currentColor,26px 0 0 currentColor;transform:scale(.62)}
+    .chair-card{outline:1px solid rgba(255,255,255,.10);outline-offset:-8px;}
+    .chair-slot{position:relative;overflow:hidden}
+    .chair-slot:after{content:"";position:absolute;inset:auto 10px 8px;height:2px;border-radius:999px;background:linear-gradient(90deg,transparent,#d8ad6f,transparent);opacity:0;transition:.25s ease}
+    .chair-slot:hover:after,.chair-slot.active:after{opacity:1}
+    .premium-mini-bar{position:relative;z-index:3;margin-top:-64px;padding:0 18px 24px;}
+    .premium-mini-inner{width:min(var(--max),100%);margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+    .premium-mini{border-radius:28px;padding:22px;background:rgba(255,250,245,.88);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.55);box-shadow:0 24px 70px rgba(76,20,41,.15);position:relative;overflow:hidden;min-height:142px;}
+    .premium-mini:before{content:"";position:absolute;right:-42px;top:-48px;width:110px;height:110px;border-radius:50%;background:rgba(216,173,111,.18)}
+    .premium-mini small{display:block;text-transform:uppercase;letter-spacing:.18em;font-size:10px;font-weight:900;color:#7b2545;margin-bottom:14px;position:relative;z-index:1}
+    .premium-mini b{display:block;font-family:'Playfair Display',serif;font-size:26px;line-height:1;letter-spacing:-.045em;color:#241016;position:relative;z-index:1}
+    .premium-mini span{display:block;margin-top:10px;font-size:13px;line-height:1.55;color:#765e64;font-weight:600;position:relative;z-index:1}
+
+    .atelier-section{background:linear-gradient(135deg,#f9e5e8 0%,#fffaf5 45%,#f3dfcc 100%);overflow:hidden;}
+    .atelier-section:before{content:"";position:absolute;left:-11vw;top:10%;width:30vw;height:30vw;border-radius:50%;background:radial-gradient(circle,rgba(123,37,69,.16),transparent 70%);filter:blur(4px)}
+    .atelier-shell{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;align-items:stretch;}
+    .atelier-visual{position:relative;border-radius:44px;min-height:670px;overflow:hidden;background:url('https://images.unsplash.com/photo-1522336572468-97b06e8ef143?auto=format&fit=crop&w=1500&q=88') center/cover no-repeat;box-shadow:0 34px 95px rgba(76,20,41,.22);}
+    .atelier-visual:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,9,13,.72),transparent 58%),linear-gradient(90deg,rgba(18,9,13,.55),transparent 55%)}
+    .atelier-badge{position:absolute;left:24px;bottom:24px;right:24px;border-radius:28px;padding:24px;background:rgba(255,250,245,.14);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(18px);color:#fff;}
+    .atelier-badge h3{font-family:'Playfair Display',serif;font-size:46px;line-height:.92;letter-spacing:-.06em;margin:0 0 10px;color:#fff1dc;}
+    .atelier-badge p{margin:0;color:#ead5d2;line-height:1.65;}
+    .atelier-content{display:grid;gap:14px;}
+    .atelier-card{border-radius:32px;padding:26px;background:#fff;border:1px solid rgba(76,20,41,.08);box-shadow:0 18px 55px rgba(76,20,41,.11);position:relative;overflow:hidden;transition:.32s ease;}
+    .atelier-card:hover{transform:translateY(-5px);box-shadow:0 28px 80px rgba(76,20,41,.16)}
+    .atelier-card:after{content:"";position:absolute;right:-50px;top:-62px;width:140px;height:140px;border-radius:50%;background:rgba(216,173,111,.14)}
+    .atelier-card .num{width:48px;height:48px;border-radius:18px;background:linear-gradient(135deg,#4c1429,#9d3f5c);color:#fff;display:grid;place-items:center;font-weight:900;margin-bottom:16px;}
+    .atelier-card h3{font-family:'Playfair Display',serif;font-size:34px;line-height:1;letter-spacing:-.055em;margin:0 0 12px;color:#251017;position:relative;z-index:1;}
+    .atelier-card p{margin:0;color:#715a61;line-height:1.72;position:relative;z-index:1;}
+    .maintenance-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px;}
+    .maintenance-pill{border-radius:22px;padding:18px;background:#211017;color:#fff;border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 55px rgba(33,16,23,.18);}
+    .maintenance-pill b{display:block;font-family:'Playfair Display',serif;font-size:24px;line-height:1;letter-spacing:-.045em;color:#fff3df;margin-bottom:8px;}
+    .maintenance-pill span{display:block;color:#d6c1c3;line-height:1.55;font-size:13px;}
+    .masonry{column-gap:22px;}
+    .look-card{outline:1px solid rgba(255,255,255,.18);outline-offset:-9px;}
+    .summary-card{position:sticky;top:112px;}
+    .form-note{line-height:1.55;}
+
+    @media(max-width:980px){
+      .premium-mini-inner,.maintenance-strip{grid-template-columns:repeat(2,1fr)}
+      .atelier-shell{grid-template-columns:1fr}.atelier-visual{min-height:520px}.summary-card{position:relative;top:auto}
+    }
+    @media(max-width:620px){
+      .premium-mini-bar{margin-top:-28px}.premium-mini-inner,.maintenance-strip{grid-template-columns:1fr}.premium-mini{min-height:auto}.atelier-badge h3{font-size:36px}.atelier-card{padding:22px}
+    }
+
+  </style>
+</head>
+<body class="no-scroll">
+  <div class="intro-loader" id="introLoader" aria-hidden="true">
+    <div class="curtain"><span></span><span></span></div>
+    <div class="loader-mark"><strong>Veloura</strong><small>Hair house opening</small></div>
+  </div>
+
+  <div class="site-shell">
+    <div class="grain"></div>
+
+    <nav class="lux-nav" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Veloura Hair House home">
+        <span class="brand-icon"><svg viewBox="0 0 24 24"><path d="M4 20c6-2 8-7 8-16 4 5 8 8 8 13 0 3-2 5-5 5-2 0-4-1-5-3"/><path d="M7 20c2-4 5-5 9-5"/></svg></span>
+        <span><span class="brand-name">Veloura</span><span class="brand-tag">Hair House</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#types">Find Your Look</a>
+        <a href="#services">Salon Menu</a>
+        <a href="#rituals">Experience</a><a href="#salon">Visit Flow</a>
+        <a href="#stylists">Stylists</a>
+        <a href="#quote">Plan Visit</a>
+      </div>
+      <button class="ghost-action mobile-trigger" id="mobileJump">Menu</button>
+      <button class="nav-action open-booking" data-service="Consultation">Book Appointment</button>
+    </nav>
+
+    <header class="hero" id="top">
+      <div class="hero-inner">
+        <div class="hero-copy reveal">
+          <div class="micro-row">
+            <span class="micro-pill"><span class="pulse-dot"></span> 4 chairs open today</span>
+            <span class="micro-pill">Colour specialists</span>
+            <span class="micro-pill">Cut + finish studio</span>
+          </div>
+          <h1>Hair that feels designed. <span>Not just done.</span></h1>
+          <p class="hero-lede">A Melbourne hair salon for colour that grows out softly, cuts that sit beautifully, treatments that bring back softness, and styling that still feels like you. Every visit starts with your hair history, your daily routine and the result you want to see in the mirror.</p>
+          <div class="hero-cta">
+            <button class="big-btn primary open-booking" data-service="New Client Hair Plan">Start Your Hair Plan</button>
+            <a class="big-btn dark" href="#types">Choose Your Look</a>
+          </div>
+        </div>
+        <div class="hero-panel reveal">
+          <div class="chair-card">
+            <div class="chair-top">
+              <div><h3>Today’s available appointments</h3><p style="margin:10px 0 0;color:#ead6d5;line-height:1.55">Pick a preferred time, share your hair goal, and we will guide you toward the right service length, stylist and finish.</p></div>
+              <div class="chair-count">4</div>
+            </div>
+            <div class="chair-list" aria-label="Available appointment times">
+              <button class="chair-slot active open-booking" data-service="10:30 Colour Consult"><b>10:30</b><small>Colour consult</small></button>
+              <button class="chair-slot open-booking" data-service="12:15 Cut + Blowdry"><b>12:15</b><small>Cut + blowdry</small></button>
+              <button class="chair-slot open-booking" data-service="2:40 Gloss Treatment"><b>2:40</b><small>Gloss treatment</small></button>
+            </div>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-box"><b>18+</b><span>Custom colour blends</span></div>
+            <div class="stat-box"><b>45m</b><span>Express refresh options</span></div>
+            <div class="stat-box"><b>1:1</b><span>Matched stylist advice</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-note">Enter the salon</div>
+      <div class="mirror-marquee" aria-hidden="true"><span>   Hair colour consultation • lived-in blonde • brunette gloss • curl shaping • bond repair • event styling • scalp comfort • precision cutting • Hair colour consultation • lived-in blonde • brunette gloss • curl shaping • bond repair • event styling • scalp comfort • precision cutting • </span></div>
+    </header>
+
+    <section class="premium-mini-bar" aria-label="Salon highlights">
+      <div class="premium-mini-inner reveal">
+        <article class="premium-mini"><small>Colour planning</small><b>Soft grow-out colour</b><span>Balayage, foils, toner and gloss planned around maintenance.</span></article>
+        <article class="premium-mini"><small>Cut design</small><b>Shape that sits well</b><span>Layers, fringe, bob lines and long-hair movement tailored to texture.</span></article>
+        <article class="premium-mini"><small>Hair health</small><b>Repair before shine</b><span>Bond, moisture and scalp comfort options for stronger-feeling hair.</span></article>
+        <article class="premium-mini"><small>Finish</small><b>Polished salon styling</b><span>Blowouts, waves and event finishes with simple home-care guidance.</span></article>
+      </div>
+    </section>
+
+    <main>
+      <section class="goal-stage" id="types">
+        <div class="section-wrap">
+          <div class="section-head reveal">
+            <div><span class="eyebrow">Choose by hair goal</span><h2 class="section-title">Start with the hair result you actually want.</h2></div>
+            <p>Whether you want brighter blonde, richer brunette, softer curls, healthier ends or a polished event finish, choose the result first. Your stylist will shape the colour, cut, treatment and finish around it.</p>
+          </div>
+          <div class="goal-grid">
+            <div class="goal-types reveal">
+              <article class="goal-card open-booking" data-service="Blonde + Balayage Plan"><img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=900&q=84" alt="Blonde balayage hair styling"><div class="goal-content"><small>01 Colour type</small><h3>Blonde + Balayage</h3><p>Foils, lived-in blonde, face framing, root shadow and gloss toning.</p></div></article>
+              <article class="goal-card open-booking" data-service="Brunette Gloss Plan"><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=84" alt="Rich brunette glossy hair"><div class="goal-content"><small>02 Tone type</small><h3>Brunette Gloss</h3><p>Chocolate, espresso, mocha, copper brown and high-shine refreshes.</p></div></article>
+              <article class="goal-card open-booking" data-service="Curl Shape Session"><img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=900&q=84" alt="Curly hair shaping"><div class="goal-content"><small>03 Texture type</small><h3>Curl Shape</h3><p>Shape, hydration and movement for waves, curls and natural texture.</p></div></article>
+              <article class="goal-card open-booking" data-service="Event Styling Plan"><img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=900&q=84" alt="Event hair styling"><div class="goal-content"><small>04 Occasion type</small><h3>Event Finish</h3><p>Soft glam waves, polished upstyles and camera-ready event hair.</p></div></article>
+            </div>
+            <aside class="diagnosis-panel reveal">
+              <div class="diagnosis-top"><b>You do not need salon language to book the right service.</b><p>Tell us what feels wrong now, what you loved before and what you want your hair to become. We will translate that into the right colour, cut, treatment or styling plan.</p></div>
+              <div class="diagnosis-bottom"><h3>A more confident first visit.</h3><ul class="check-list"><li>Choose by goal: blonde, brunette, curls, repair, cut shape or event styling.</li><li>See starting prices before you send your appointment request.</li><li>Match with a stylist who works with your hair type and desired result.</li><li>Share your hair goal, photos, timing needs and maintenance preference in one simple request.</li></ul></div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="service-lab" id="services">
+        <div class="section-wrap">
+          <div class="section-head reveal"><div><span class="eyebrow">Signature salon menu</span><h2 class="section-title">Salon services written around real hair goals.</h2></div><p>Explore colour, cutting, repair and styling by result, timing and starting price. Each service is explained in plain language so you can choose with confidence before you arrive.</p></div>
+          <div class="lab-shell">
+            <div class="lab-menu reveal" role="tablist" aria-label="Hair service types">
+              <button class="lab-tab active" data-lab="colour"><b>Colour</b><span>Balayage, gloss, toner</span></button>
+              <button class="lab-tab" data-lab="cut"><b>Cut</b><span>Shape, layers, fringe</span></button>
+              <button class="lab-tab" data-lab="repair"><b>Repair</b><span>Bond, mask, scalp care</span></button>
+              <button class="lab-tab" data-lab="style"><b>Style</b><span>Waves, blowout, event</span></button>
+            </div>
+            <div class="lab-content reveal">
+              <div class="lab-photo"><img id="labImage" src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=1000&q=84" alt="Salon service visual"></div>
+              <div class="lab-details">
+                <small id="labKicker">Colour service</small>
+                <h3 id="labTitle">Dimensional colour with a soft grow-out plan.</h3>
+                <p id="labText">For guests who want blonde brightness, brunette depth, copper warmth or expensive-looking gloss without harsh regrowth lines.</p>
+                <div class="lab-points" id="labPoints"></div>
+                <div class="lab-price-row"><span>Starting from</span><b id="labPrice">$165</b><button class="big-btn primary open-booking" id="labBook" data-service="Dimensional Colour">Book This</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <section class="atelier-section" id="colour-atelier">
+        <div class="section-wrap">
+          <div class="section-head reveal">
+            <div><span class="eyebrow">Colour and care atelier</span><h2 class="section-title">Your colour plan should fit your real life.</h2></div>
+            <p>Some guests want bright blonde every six weeks. Others want soft dimension that still looks beautiful after three months. We plan colour, cut and treatment around your routine, budget, hair history and maintenance comfort.</p>
+          </div>
+          <div class="atelier-shell">
+            <div class="atelier-visual reveal">
+              <div class="atelier-badge"><h3>Consult first. Colour second.</h3><p>Before any formula is mixed, we look at your current shade, previous colour, condition, skin tone, cut shape and how often you want to return.</p></div>
+            </div>
+            <div class="atelier-content reveal">
+              <article class="atelier-card"><div class="num">01</div><h3>Tone direction</h3><p>Cool beige, creamy blonde, warm copper, soft brunette, espresso gloss or natural grey blending — your stylist helps choose a tone that suits your features and lifestyle.</p></article>
+              <article class="atelier-card"><div class="num">02</div><h3>Maintenance level</h3><p>We explain how often the colour may need toner, root touch-up, gloss refresh or full lightening so there are no surprises after the appointment.</p></article>
+              <article class="atelier-card"><div class="num">03</div><h3>Condition protection</h3><p>If your hair needs strength or moisture first, we will recommend a gentler plan instead of pushing a result that could compromise the hair.</p></article>
+              <article class="atelier-card"><div class="num">04</div><h3>Finish expectation</h3><p>The final blowdry, wave or smooth finish is chosen to show the cut and colour clearly while still feeling wearable for your everyday life.</p></article>
+            </div>
+          </div>
+          <div class="maintenance-strip reveal">
+            <div class="maintenance-pill"><b>6-8 weeks</b><span>Gloss, toner, fringe trim or shape refresh.</span></div>
+            <div class="maintenance-pill"><b>8-12 weeks</b><span>Balayage refresh, root shadow or lived-in colour care.</span></div>
+            <div class="maintenance-pill"><b>Event week</b><span>Blowout, wave set, treatment and polished finish.</span></div>
+            <div class="maintenance-pill"><b>First visit</b><span>Consultation, colour history, goal planning and quote.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="shine-divider"></div>
+
+      <section class="ritual-section" id="rituals">
+        <div class="section-wrap">
+          <div class="section-head reveal"><div><span class="eyebrow">Signature salon rituals</span><h2 class="section-title">The little details you feel during the appointment.</h2></div><p>Great hair is shaped by more than colour and cutting. The consultation, basin service, treatment choice and styling advice all work together so the result feels beautiful after salon day too.</p></div>
+          <div class="ritual-row">
+            <article class="ritual-card-main reveal"><h3>The wash lounge is part of the result.</h3><p>Every colour, cut and styling appointment includes a calm reset at the basin, with scalp comfort, treatment selection and finish planning built into the visit.</p></article>
+            <div class="ritual-stack reveal">
+              <article class="ritual-mini"><em>01</em><div><h3>Colour history check</h3><p>Your stylist asks what has been on the hair before, how it lifts and what result is realistic in one session.</p></div></article>
+              <article class="ritual-mini"><em>02</em><div><h3>Face-frame planning</h3><p>Brightness, layers and fringe shape are placed around the features, not copied from a photo without adjustment.</p></div></article>
+              <article class="ritual-mini"><em>03</em><div><h3>Treatment matched to condition</h3><p>Bond repair, moisture, gloss or scalp care is selected only when it supports the hair goal.</p></div></article>
+              <article class="ritual-mini"><em>04</em><div><h3>Home styling handover</h3><p>You leave with simple guidance for drying, smoothing, waving or refreshing your hair between appointments.</p></div></article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="texture-guide">
+        <div class="section-wrap">
+          <div class="section-head reveal"><div><span class="eyebrow">Hair type intelligence</span><h2 class="section-title">Different hair needs a different plan.</h2></div><p>Fine hair, thick hair and curls do not behave the same way. Each appointment is shaped around density, movement, texture and how much styling you want to do at home.</p></div>
+          <div class="type-wheel">
+            <article class="type-card reveal"><img src="https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?auto=format&fit=crop&w=900&q=84" alt="Fine hair volume service"><div class="type-body"><div class="type-label"><h3>Fine Hair</h3><span>F</span></div><p>Soft layers, root lift, gloss and lighter styling that creates shape without removing too much density.</p><div class="mini-tags"><span>volume cut</span><span>root lift</span><span>soft blowout</span></div></div></article>
+            <article class="type-card reveal"><img src="https://images.unsplash.com/photo-1598300188904-6287d52746ad?auto=format&fit=crop&w=900&q=84" alt="Thick hair shaping service"><div class="type-body"><div class="type-label"><h3>Thick Hair</h3><span>T</span></div><p>Weight removal, internal layers, smoother blowdry planning and shape that holds after leaving the salon.</p><div class="mini-tags"><span>shape control</span><span>layer map</span><span>smoothing</span></div></div></article>
+            <article class="type-card reveal"><img src="https://images.unsplash.com/photo-1605980776566-0486c3ac7617?auto=format&fit=crop&w=900&q=84" alt="Curly hair salon service"><div class="type-body"><div class="type-label"><h3>Curls</h3><span>C</span></div><p>Hydration, curl-safe shaping, definition and finish advice so texture looks intentional, not heavy.</p><div class="mini-tags"><span>curl shape</span><span>hydration</span><span>definition</span></div></div></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="salon-map" id="salon">
+        <div class="section-wrap">
+          <div class="section-head reveal"><div><span class="eyebrow">Salon experience map</span><h2 class="section-title">Every step is calm, considered and personal.</h2></div><p>From the consultation table to the colour bar, wash lounge and finishing mirror, the visit is designed to feel relaxed, clear and beautifully considered from start to finish.</p></div>
+          <div class="map-board">
+            <div class="floor-card reveal"><span class="pin one">Consult table</span><span class="pin two">Colour bar</span><span class="pin three">Wash lounge</span><span class="pin four">Finish mirror</span></div>
+            <div class="map-steps reveal">
+              <article class="map-step"><div class="map-step-num">01</div><div><h3>Mirror consultation</h3><p>Face shape, lifestyle, colour history, maintenance level and final inspiration are checked before scissors or colour touch the hair.</p></div></article>
+              <article class="map-step"><div class="map-step-num">02</div><div><h3>Formula plan</h3><p>For colour guests, the stylist explains tone direction, lift limit, gloss finish and realistic session count.</p></div></article>
+              <article class="map-step"><div class="map-step-num">03</div><div><h3>Treatment match</h3><p>Bond repair, hydration, scalp balance or shine gloss is selected according to the hair condition, not pushed as a random add-on.</p></div></article>
+              <article class="map-step"><div class="map-step-num">04</div><div><h3>Finish education</h3><p>You leave knowing how to dry, smooth, wave or refresh the result at home, so your hair still feels manageable after the appointment.</p></div></article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lookbook" id="lookbook">
+        <div class="section-wrap">
+          <div class="section-head reveal"><div><span class="eyebrow">Lookbook wall</span><h2 class="section-title">A lookbook of colour, shape and shine.</h2></div><p>Browse a few signature finishes, from champagne blonde and espresso gloss to event waves and face-frame brightness.</p></div>
+          <div class="masonry">
+            <article class="look-card tall reveal"><img src="https://images.unsplash.com/photo-1549236177-49e9ff20283c?auto=format&fit=crop&w=900&q=84" alt="Soft blonde waves"><div class="look-info"><small>Blonde studio</small><h3>Champagne blonde</h3><p>Soft lift, shadow root and luminous gloss for a softer grow-out.</p></div></article>
+            <article class="look-card short reveal"><img src="https://images.unsplash.com/photo-1508403364048-cb083e98876a?auto=format&fit=crop&w=900&q=84" alt="Short cut styling"><div class="look-info"><small>Cut shape</small><h3>Fresh bob line</h3><p>Clean perimeter, soft movement and polished styling.</p></div></article>
+            <article class="look-card medium reveal"><img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=900&q=84" alt="Glossy brunette hair"><div class="look-info"><small>Gloss room</small><h3>Espresso shine</h3><p>Deep brunette refresh with mirror-like finish.</p></div></article>
+            <article class="look-card medium reveal"><img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=900&q=84" alt="Salon tools and styling"><div class="look-info"><small>Styling station</small><h3>Blowout polish</h3><p>Smooth body, curved ends and long-lasting bounce.</p></div></article>
+            <article class="look-card tall reveal"><img src="https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?auto=format&fit=crop&w=900&q=84" alt="Editorial hair style"><div class="look-info"><small>Event hair</small><h3>Soft glam wave</h3><p>Camera-ready movement for dinners, shoots and events.</p></div></article>
+            <article class="look-card short reveal"><img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=900&q=84" alt="Hair colour closeup"><div class="look-info"><small>Colour detail</small><h3>Face frame lift</h3><p>Brightness around the face without full colour commitment.</p></div></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="stylist-studio" id="stylists">
+        <div class="section-wrap">
+          <div class="section-head reveal"><div><span class="eyebrow">Stylist selector</span><h2 class="section-title">Choose the stylist who understands your hair goal.</h2></div><p>Browse stylists by specialty, approach and the type of finish you want your hair to hold after you leave the salon.</p></div>
+          <div class="stylist-system">
+            <div class="stylist-list reveal">
+              <button class="stylist-btn active" data-stylist="maya"><img src="https://images.unsplash.com/photo-1595152772835-219674b2a8a6?auto=format&fit=crop&w=400&q=84" alt="Maya stylist"><span><b>Maya Rose</b><span>Blonde + colour correction</span></span><em>01</em></button>
+              <button class="stylist-btn" data-stylist="leo"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=84" alt="Leo stylist"><span><b>Leo Grant</b><span>Precision cuts + short hair</span></span><em>02</em></button>
+              <button class="stylist-btn" data-stylist="nina"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=84" alt="Nina stylist"><span><b>Nina Vale</b><span>Curls + repair treatments</span></span><em>03</em></button>
+              <button class="stylist-btn" data-stylist="ava"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=84" alt="Ava stylist"><span><b>Ava Stone</b><span>Events + polished styling</span></span><em>04</em></button>
+            </div>
+            <div class="stylist-feature reveal">
+              <img id="stylistImage" src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=1300&q=84" alt="Featured stylist at work">
+              <div class="stylist-copy"><small id="stylistRole">Blonde + colour correction</small><h3 id="stylistName">Maya Rose</h3><p id="stylistBio">Best for guests who want a cleaner blonde, softer grow-out, realistic colour correction or a bright face frame without over-processing the hair.</p><div class="special-row" id="stylistTags"><span>balayage</span><span>root shadow</span><span>toner</span></div><button class="big-btn primary open-booking" id="stylistBook" data-service="Book Maya Rose">Book Maya</button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="calculator-section" id="quote">
+        <div class="section-wrap">
+          <div class="section-head reveal"><div><span class="eyebrow">Appointment builder</span><h2 class="section-title">Plan your visit with clear starting prices.</h2></div><p>Select the services you are interested in and see a starting estimate before requesting your appointment. Final pricing is confirmed after we check your length, density, colour history and hair condition.</p></div>
+          <div class="builder">
+            <div class="builder-grid reveal" id="builderOptions">
+              <label class="build-option"><input type="checkbox" data-name="Consultation" data-price="25" data-time="20" checked><span class="fake-check"></span><b>Consultation</b><span>Face shape, colour history and hair goal planning.</span><em>$25 / 20 min</em></label>
+              <label class="build-option"><input type="checkbox" data-name="Cut + Shape" data-price="82" data-time="55"><span class="fake-check"></span><b>Cut + Shape</b><span>Designed cut with layers, movement or fringe detail.</span><em>$82 / 55 min</em></label>
+              <label class="build-option"><input type="checkbox" data-name="Gloss Toner" data-price="68" data-time="40"><span class="fake-check"></span><b>Gloss Toner</b><span>Shine, softness and colour tone refresh.</span><em>$68 / 40 min</em></label>
+              <label class="build-option"><input type="checkbox" data-name="Balayage" data-price="195" data-time="150"><span class="fake-check"></span><b>Balayage</b><span>Dimensional colour with softer regrowth.</span><em>$195 / 150 min</em></label>
+              <label class="build-option"><input type="checkbox" data-name="Bond Repair" data-price="54" data-time="25"><span class="fake-check"></span><b>Bond Repair</b><span>Strength support for lightened or fragile hair.</span><em>$54 / 25 min</em></label>
+              <label class="build-option"><input type="checkbox" data-name="Signature Blowout" data-price="59" data-time="40"><span class="fake-check"></span><b>Signature Blowout</b><span>Smooth, bouncy or softly waved finish.</span><em>$59 / 40 min</em></label>
+            </div>
+            <aside class="summary-card reveal">
+              <h3>Your hair visit estimate</h3>
+              <p>Choose the services you are interested in and see a helpful starting estimate before sending your appointment request.</p>
+              <div class="summary-total"><div id="selectedList"></div><div class="total-big"><span>Total from</span><b id="totalPrice">$25</b></div><div class="total-big" style="padding-top:8px"><span>Time approx</span><b id="totalTime">20m</b></div></div>
+              <button class="big-btn primary open-booking" data-service="Custom Hair Visit" style="width:100%;justify-content:center;margin-top:18px">Book Estimate</button>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="before-after">
+        <div class="section-wrap">
+          <div class="section-head reveal"><div><span class="eyebrow">Transformation proof</span><h2 class="section-title">See how tone, shine and shape change the finish.</h2></div><p>Drag the slider to see how colour, tone, shine and finish can change the full feeling of the hair.</p></div>
+          <div class="comparison-shell">
+            <div class="comparison-copy reveal"><h3>The after result starts before colour is mixed.</h3><p>A beautiful finish is never only about the final photo. It starts with a careful consultation, realistic colour planning, treatment support and a style you can maintain at home.</p><div class="comparison-list"><div>Colour history checked before the appointment.</div><div>Lightening plan explained with realistic session count.</div><div>Finish and home-care advice included after service.</div></div></div>
+            <div class="slider-card reveal" id="baCard"><div class="before-img"></div><div class="after-img" id="afterImg"></div><div class="divider-line" id="dividerLine"></div><div class="handle" id="handle">Drag</div><input class="range" id="baRange" type="range" min="0" max="100" value="48" aria-label="Before and after comparison"><div class="ba-label"><span>Before</span><span>After</span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="appointment-strip">
+        <div class="strip-inner reveal">
+          <div class="strip-copy"><span class="eyebrow" style="color:#ffdca0">Ready to book</span><h2>Ready for hair that feels easier to love?</h2><p>Send your hair goal, preferred day and a few details about your current colour or cut. We will recommend the right service, stylist and appointment length.</p><button class="big-btn primary open-booking" data-service="Final Appointment Request">Request Appointment</button></div>
+          <div class="strip-image" aria-label="Hair salon appointment visual"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-brand"><h2>Veloura<br>Hair House</h2><p>A Melbourne hair salon for lived-in colour, precision cutting, treatments and polished styling, designed around personal consultation and beautiful everyday hair.</p></div>
+        <div class="footer-grid"><div class="footer-card"><b>Hours</b><span>Mon - Fri: 9am - 7pm</span><span>Saturday: 8am - 5pm</span><span>Sunday: Closed</span></div><div class="footer-card"><b>Services</b><span>Colour</span><span>Cutting</span><span>Styling</span><span>Treatments</span></div><div class="footer-card"><b>Contact</b><span>Melbourne, Australia</span><span>hello@veloura.example</span><span>+61 400 000 000</span></div></div>
+      </div>
+      <div class="copyright"><span>Veloura Hair House.</span><span>Luxury colour, cutting and styling appointments.</span></div>
+    </footer>
+  </div>
+
+  <button class="booking-float open-booking" data-service="Floating Book Now"><span></span>Book Appointment</button>
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="booking-drawer" id="bookingDrawer" aria-label="Appointment booking drawer">
+    <div class="drawer-head"><div class="drawer-head-row"><div><h2>Request your appointment.</h2><p>Share your service, preferred day and hair goal. We will confirm availability, timing, stylist match and starting quote.</p></div><button class="close-drawer" id="closeDrawer" aria-label="Close booking form">×</button></div></div>
+    <form class="booking-form" id="bookingForm">
+      <div class="field"><label for="serviceField">Selected service</label><input id="serviceField" name="service" value="New Client Hair Plan"></div>
+      <div class="field"><label for="nameField">Full name</label><input id="nameField" name="name" placeholder="Your name"></div>
+      <div class="field"><label for="phoneField">Phone number</label><input id="phoneField" name="phone" placeholder="Your phone"></div>
+      <div class="field"><label for="hairTypeField">Hair type</label><select id="hairTypeField" name="hairType"><option>Fine hair</option><option>Medium hair</option><option>Thick hair</option><option>Curly / textured hair</option><option>Colour correction needed</option></select></div>
+      <div class="field"><label for="dateField">Preferred day</label><select id="dateField" name="date"><option>Today if available</option><option>This week</option><option>Weekend appointment</option><option>Next available stylist</option></select></div>
+      <div class="field"><label for="messageField">Hair goal</label><textarea id="messageField" name="message" placeholder="Example: lived-in blonde, soften regrowth, fix brassiness, add layers, smooth frizz..."></textarea></div>
+      <button class="submit-booking" type="submit">Request Appointment</button>
+      <div class="form-note" id="formNote">Send your request and our salon team will confirm availability, service timing, stylist match and starting quote.</div>
+    </form>
+  </aside>
+
+  <script>
+    (function(){
+      var body = document.body;
+      var loader = document.getElementById('introLoader');
+      window.addEventListener('load', function(){
+        window.setTimeout(function(){
+          loader.classList.add('hidden');
+          body.classList.remove('no-scroll');
+        }, 1500);
+      });
+
+      var drawer = document.getElementById('bookingDrawer');
+      var backdrop = document.getElementById('drawerBackdrop');
+      var closeDrawer = document.getElementById('closeDrawer');
+      var serviceField = document.getElementById('serviceField');
+      function openDrawer(service){
+        serviceField.value = service || 'New Client Hair Plan';
+        drawer.classList.add('open');
+        backdrop.classList.add('open');
+        body.classList.add('no-scroll');
+      }
+      function hideDrawer(){
+        drawer.classList.remove('open');
+        backdrop.classList.remove('open');
+        body.classList.remove('no-scroll');
+      }
+      document.querySelectorAll('.open-booking').forEach(function(btn){
+        btn.addEventListener('click', function(){openDrawer(btn.getAttribute('data-service'));});
+      });
+      closeDrawer.addEventListener('click', hideDrawer);
+      backdrop.addEventListener('click', hideDrawer);
+      document.addEventListener('keydown', function(e){if(e.key === 'Escape'){hideDrawer();}});
+
+      var labData = {
+        colour:{kicker:'Colour service',title:'Dimensional colour with a soft grow-out plan.',text:'For guests who want blonde brightness, brunette depth, copper warmth or expensive-looking gloss without harsh regrowth lines.',price:'$165',service:'Dimensional Colour',img:'https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=1000&q=84',points:[['Best for','Balayage, gloss, toner, root shadow'],['Time guide','90 to 210 minutes'],['Result','Depth, brightness and polish']]},
+        cut:{kicker:'Cutting service',title:'Shape-first cutting for face, length and lifestyle.',text:'For guests who want layers, fringe, bob shaping, long-hair movement or a clean reset that still feels easy to style at home.',price:'$82',service:'Cut + Shape',img:'https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=1000&q=84',points:[['Best for','Layers, bob, fringe, long hair refresh'],['Time guide','45 to 75 minutes'],['Result','Shape, movement and balance']]},
+        repair:{kicker:'Treatment service',title:'Repair and shine for tired, dry or lightened hair.',text:'For guests dealing with breakage, dryness, dull colour, heat damage or hair that needs softness before a bigger colour change.',price:'$54',service:'Bond Repair Treatment',img:'https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=1000&q=84',points:[['Best for','Dry, fragile, dull or lightened hair'],['Time guide','25 to 55 minutes'],['Result','Smoother feel and better shine']]},
+        style:{kicker:'Styling service',title:'Finished hair for photos, events and everyday polish.',text:'For guests who want waves, smooth blowouts, volume, upstyles or a reliable finish before a dinner, event or important day.',price:'$59',service:'Signature Styling',img:'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=1000&q=84',points:[['Best for','Waves, blowout, upstyle, event finish'],['Time guide','35 to 75 minutes'],['Result','Polished, camera-ready styling']]}
+      };
+      var labImage = document.getElementById('labImage');
+      var labKicker = document.getElementById('labKicker');
+      var labTitle = document.getElementById('labTitle');
+      var labText = document.getElementById('labText');
+      var labPoints = document.getElementById('labPoints');
+      var labPrice = document.getElementById('labPrice');
+      var labBook = document.getElementById('labBook');
+      function renderLab(key){
+        var data = labData[key];
+        labImage.style.opacity = '0';
+        window.setTimeout(function(){labImage.src = data.img;labImage.style.opacity = '1';}, 160);
+        labKicker.textContent = data.kicker;
+        labTitle.textContent = data.title;
+        labText.textContent = data.text;
+        labPrice.textContent = data.price;
+        labBook.setAttribute('data-service', data.service);
+        labPoints.innerHTML = data.points.map(function(point){return '<div class="lab-point"><strong>'+point[0]+'</strong><span>'+point[1]+'</span></div>';}).join('');
+      }
+      renderLab('colour');
+      document.querySelectorAll('.lab-tab').forEach(function(tab){
+        tab.addEventListener('click', function(){
+          document.querySelectorAll('.lab-tab').forEach(function(t){t.classList.remove('active');});
+          tab.classList.add('active');
+          renderLab(tab.getAttribute('data-lab'));
+        });
+      });
+
+      var stylistData = {
+        maya:{name:'Maya Rose',role:'Blonde + colour correction',bio:'Best for guests who want a cleaner blonde, softer grow-out, realistic colour correction or a bright face frame without over-processing the hair.',img:'https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=1300&q=84',tags:['balayage','root shadow','toner'],book:'Book Maya Rose'},
+        leo:{name:'Leo Grant',role:'Precision cuts + short hair',bio:'Best for sharp bobs, short cuts, men\'s grooming, textured shape and guests who want a strong haircut that grows out cleanly.',img:'https://images.unsplash.com/photo-1560869713-7d0a29430803?auto=format&fit=crop&w=1300&q=84',tags:['bob cutting','short hair','texture'],book:'Book Leo Grant'},
+        nina:{name:'Nina Vale',role:'Curls + repair treatments',bio:'Best for waves, curls, hydration, scalp comfort and guests who want hair to feel softer, healthier and easier to manage.',img:'https://images.unsplash.com/photo-1605980776566-0486c3ac7617?auto=format&fit=crop&w=1300&q=84',tags:['curl shape','hydration','bond repair'],book:'Book Nina Vale'},
+        ava:{name:'Ava Stone',role:'Events + polished styling',bio:'Best for soft glam waves, bridal trials, event styling, editorial polish and camera-ready finishing.',img:'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=1300&q=84',tags:['events','waves','upstyles'],book:'Book Ava Stone'}
+      };
+      var stylistImage = document.getElementById('stylistImage');
+      var stylistRole = document.getElementById('stylistRole');
+      var stylistName = document.getElementById('stylistName');
+      var stylistBio = document.getElementById('stylistBio');
+      var stylistTags = document.getElementById('stylistTags');
+      var stylistBook = document.getElementById('stylistBook');
+      document.querySelectorAll('.stylist-btn').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          var data = stylistData[btn.getAttribute('data-stylist')];
+          document.querySelectorAll('.stylist-btn').forEach(function(b){b.classList.remove('active');});
+          btn.classList.add('active');
+          stylistImage.style.opacity = '0';
+          window.setTimeout(function(){stylistImage.src = data.img;stylistImage.style.opacity = '.78';}, 130);
+          stylistRole.textContent = data.role;
+          stylistName.textContent = data.name;
+          stylistBio.textContent = data.bio;
+          stylistTags.innerHTML = data.tags.map(function(tag){return '<span>'+tag+'</span>';}).join('');
+          stylistBook.textContent = 'Book ' + data.name.split(' ')[0];
+          stylistBook.setAttribute('data-service', data.book);
+        });
+      });
+
+      var builderOptions = document.getElementById('builderOptions');
+      var selectedList = document.getElementById('selectedList');
+      var totalPrice = document.getElementById('totalPrice');
+      var totalTime = document.getElementById('totalTime');
+      function updateBuilder(){
+        var checked = builderOptions.querySelectorAll('input:checked');
+        var price = 0;
+        var time = 0;
+        var lines = [];
+        checked.forEach(function(input){
+          price += Number(input.getAttribute('data-price'));
+          time += Number(input.getAttribute('data-time'));
+          lines.push('<div class="summary-line"><span>'+input.getAttribute('data-name')+'</span><strong>$'+input.getAttribute('data-price')+'</strong></div>');
+        });
+        selectedList.innerHTML = lines.join('') || '<div class="summary-line"><span>No service selected</span><strong>$0</strong></div>';
+        totalPrice.textContent = '$' + price;
+        if(time >= 60){
+          var hours = Math.floor(time / 60);
+          var mins = time % 60;
+          totalTime.textContent = hours + 'h ' + mins + 'm';
+        } else {
+          totalTime.textContent = time + 'm';
+        }
+      }
+      builderOptions.querySelectorAll('input').forEach(function(input){input.addEventListener('change', updateBuilder);});
+      updateBuilder();
+
+      var range = document.getElementById('baRange');
+      var afterImg = document.getElementById('afterImg');
+      var dividerLine = document.getElementById('dividerLine');
+      var handle = document.getElementById('handle');
+      range.addEventListener('input', function(){
+        var value = range.value;
+        afterImg.style.clipPath = 'inset(0 0 0 ' + value + '%)';
+        dividerLine.style.left = value + '%';
+        handle.style.left = value + '%';
+      });
+
+      var mobileJump = document.getElementById('mobileJump');
+      mobileJump.addEventListener('click', function(){
+        document.getElementById('types').scrollIntoView({behavior:'smooth'});
+      });
+
+      var bookingForm = document.getElementById('bookingForm');
+      var formNote = document.getElementById('formNote');
+      bookingForm.addEventListener('submit', function(e){
+        e.preventDefault();
+        formNote.textContent = 'Thank you. Your appointment request has been received and the salon team will confirm the best stylist, timing and final quote.';
+        formNote.style.background = '#e9ffe7';
+      });
+
+      var observer = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(entry.isIntersecting){entry.target.classList.add('show');}
+        });
+      },{threshold:.14});
+      document.querySelectorAll('.reveal').forEach(function(el){observer.observe(el);});
+    })();
+  </script>
+</body>
+</html>
